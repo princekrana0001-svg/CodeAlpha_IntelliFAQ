@@ -1,60 +1,184 @@
-# IntelliFAQ — CodeAlpha Task 2
+# IntelliFAQ — Intelligent FAQ Chatbot
 
-**Intelligent FAQ Chatbot** built with Flask, Sentence Transformers, cosine similarity, SQLite, HTML, CSS and JavaScript.
+An intelligent, AI-powered FAQ chatbot built with **Python, Flask, Sentence Transformers, and semantic search**. IntelliFAQ understands natural-language questions and retrieves the most relevant answers from a structured FAQ knowledge base.
 
-## Core Task 2 features
+Designed as **CodeAlpha AI Internship — Task 2**.
 
-- Topic/category-based FAQ knowledge base (`data/faqs.csv`).
-- Semantic text representation with `sentence-transformers/all-MiniLM-L6-v2`.
-- Cosine-similarity matching to rank the closest FAQ questions.
-- Best matching answer with a configurable similarity threshold.
-- Safe fallback response when no sufficiently relevant FAQ exists.
-- Related FAQ suggestions when available.
-- Category filter, suggested prompts and interactive chat interface.
-- Light/dark theme toggle (dark by default).
-- No user login, signup, email verification or Google authentication required.
-- Recent conversation history stored locally in the visitor's browser.
-- Helpful / not-helpful feedback.
-- Separate password-protected admin area for FAQ management and analytics.
+## Features
 
-> Similarity scores are retrieval relevance signals, not calibrated probabilities. Review FAQ answers before relying on them for important decisions.
+- **AI-powered semantic search:** Understands the meaning and context of user questions.
+- **Sentence Transformers:** Uses `all-MiniLM-L6-v2` for text embeddings.
+- **Cosine similarity:** Finds and ranks the closest matching FAQ questions.
+- **Smart fallback:** Provides a fallback response when no reliable answer is found.
+- **Related suggestions:** Displays relevant FAQ questions when available.
+- **Category filtering:** Explore FAQs by topic.
+- **Interactive chatbot:** Clean and responsive chat interface.
+- **Dark and light themes:** Dark mode by default with a theme toggle.
+- **No login required:** Start chatting immediately without registration.
+- **Local conversation history:** Stores the latest 15 question-and-answer conversations in browser Local Storage.
+- **Persistent browser history:** Conversations remain available after refreshing the page.
+- **Clear history:** Remove saved conversations whenever needed.
+- **User feedback:** Helpful and not-helpful feedback for chatbot responses.
+- **Automatic FAQ loading:** Imports FAQs from the CSV file when the database is empty.
 
-## Technology
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web application framework |
+| Sentence Transformers | Text embeddings |
+| all-MiniLM-L6-v2 | Semantic language model |
+| scikit-learn | Cosine similarity |
+| SQLite | FAQ, chat and feedback storage |
+| HTML5 | Frontend structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Chat interactions and Local Storage |
+
+## How It Works
+
+1. The user enters a question in the chatbot.
+2. The question is converted into a semantic embedding.
+3. The FAQ knowledge base is searched using cosine similarity.
+4. The system ranks the closest matching FAQ questions.
+5. The similarity threshold determines whether a reliable answer is available.
+6. The chatbot returns the matching answer or a fallback response.
+7. Related FAQ suggestions are displayed when available.
+
+> Similarity scores indicate retrieval relevance and are not calibrated probabilities.
+
+## Project Structure
+
+```text
+CodeAlpha_FAQChatbot/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+│
+├── database/
+│   ├── db.py
+│   └── schema.sql
+│
+├── engine/
+│   ├── faq_matcher.py
+│   └── nlp_engine.py
+│
+├── routes/
+│   └── chat_routes.py
+│
+├── services/
+│   ├── chat_service.py
+│   └── faq_service.py
+│
+├── data/
+│   └── faqs.csv
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       ├── chat.js
+│       └── theme.js
+│
+├── tests/
+│
+└── utils/
+```
+
+## Installation and Setup
+
+### Prerequisites
 
 - Python 3.12 recommended
-- Flask
-- Sentence Transformers (`all-MiniLM-L6-v2`)
-- scikit-learn cosine similarity
-- SQLite
-- HTML, CSS and JavaScript
-- Chart.js for admin analytics
+- Git
+- VS Code (recommended)
 
-## Run locally (Windows PowerShell)
+### 1. Clone the repository
 
-```powershell
+```bash
+git clone https://github.com/princekrana0001-svg/CodeAlpha_IntelliFAQ.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd CodeAlpha_IntelliFAQ
+```
+
+### 3. Create a virtual environment
+
+```bash
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Activate the virtual environment
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 5. Install dependencies
+
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-Copy-Item .env.example .env
+```
+
+### 6. Run the application
+
+```bash
 python app.py
 ```
 
-Open `http://127.0.0.1:5000`. The chatbot is available immediately without creating an account.
+### 7. Open in your browser
 
-## Admin
+```text
+http://127.0.0.1:5000
+```
 
-Open `http://127.0.0.1:5000/admin` to manage FAQs and view analytics. Admin operations remain password-protected. Configure a strong admin password/hash and a unique `SECRET_KEY` in `.env` before using the admin panel beyond local testing.
+No account or login is required.
 
-## Useful endpoints
+**Note:** On the first startup, Sentence Transformers may download the language model. This can take some time depending on your internet connection.
 
-- `GET /api/health` — application health and FAQ count
-- `GET /api/categories` — available FAQ categories
-- `POST /api/chat` — semantic FAQ matching
-- `GET /api/chat/history` — compatibility endpoint (browser history is local)
-- `POST /api/feedback` — save feedback for a chatbot response
+## FAQ Knowledge Base
 
-Example chat request:
+The chatbot uses:
+
+```text
+data/faqs.csv
+```
+
+CSV format:
+
+```csv
+question,answer,category
+How can I reset my password?,Use the Forgot Password option.,Account
+How do I track my order?,Open Orders to check your order status.,Orders
+```
+
+To add more FAQs, update the CSV file with the appropriate questions, answers, and categories.
+
+When the SQLite database contains no FAQ records, the application automatically loads the FAQ entries from this CSV file.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Application health and FAQ count |
+| GET | `/api/categories` | Retrieve available categories |
+| POST | `/api/chat` | Submit a question and retrieve an answer |
+| GET | `/api/chat/history` | Compatibility endpoint |
+| POST | `/api/feedback` | Submit chatbot feedback |
+
+### Example Chat Request
 
 ```json
 {
@@ -63,50 +187,51 @@ Example chat request:
 }
 ```
 
-## FAQ data
+## Conversation Storage
 
-Edit `data/faqs.csv` with `category`, `question`, and `answer` columns. Use the admin panel to manage FAQ entries and import CSV data. The semantic index is rebuilt when the app starts and after FAQ updates.
+- The latest 15 question-and-answer conversations are stored in browser Local Storage.
+- Older conversations are automatically removed when the limit is exceeded.
+- Refreshing the page does not remove saved browser history.
+- Users can clear their saved history through the Clear button.
+- Chat responses and feedback are also stored in the local SQLite database.
 
-## Tests
+## Configuration
 
-```powershell
+The application uses `config.py` for settings such as:
+
+- Application environment
+- Secret key
+- Similarity threshold
+- Database path
+
+Keep private environment variables and local database files out of the public repository.
+
+## Running Tests
+
+```bash
 pytest -v
 ```
 
-## Deployment
+## Future Improvements
 
-A Gunicorn start command is included:
+- Expand the FAQ knowledge base.
+- Add multilingual question support.
+- Improve semantic search accuracy.
+- Add more advanced conversational context.
+- Introduce additional FAQ categories.
 
-```bash
-gunicorn "app:create_app()" --workers 1 --threads 4 --timeout 180
-```
+## Internship Information
 
-Set environment variables in the hosting provider; do not upload `.env` or database files to a public repository. Use HTTPS, persistent storage for SQLite, a unique secret key, and a strong admin password hash. The first startup downloads the sentence-transformer model and may take longer.
+**Program:** CodeAlpha AI Internship  
+**Project:** Task 2 — FAQ Chatbot  
+**Project Name:** IntelliFAQ
 
-## Security and privacy
+## Author
 
-- No end-user account or login is required.
-- Recent chat history is saved in browser local storage on that device.
-- Chat questions and answers are stored in SQLite for aggregate admin reporting; do not enter sensitive personal data.
-- Admin FAQ management and analytics remain protected.
-- `.env`, local databases and virtual environments should not be committed.
+**Prince Rana**
 
-## Project structure
-
-```text
-CodeAlpha_FAQChatbot/
-├── app.py
-├── config.py
-├── database/
-├── engine/
-├── routes/
-├── services/
-├── templates/
-├── static/
-├── data/faqs.csv
-└── tests/
-```
+- GitHub: https://github.com/princekrana0001-svg
 
 ## License
 
-MIT. See `LICENSE`.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
