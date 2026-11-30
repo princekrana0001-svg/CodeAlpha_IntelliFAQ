@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="IntelliFAQ — an intelligent FAQ chatbot powered by semantic search.">
+  <title>IntelliFAQ | FAQ Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="chatbot-page">
+<header class="topbar chatbot-topbar">
+  <div class="brand"><span class="brand-mark">✦</span> IntelliFAQ <span class="version-tag">FAQ ASSISTANT</span></div>
+  <nav class="chatbot-nav">
+    <span class="online">● Ready to help</span>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">☀ Light mode</button>
+  </nav>
+</header>
+<main class="chatbot-main">
+  <section class="chat-intro">
+    <div class="eyebrow">INTELLIGENT FAQ ASSISTANT</div>
+    <h1>Ask anything.<br><span>Get clear answers.</span></h1>
+    <p>No account needed. Type your question or choose a suggested topic and IntelliFAQ will find the closest answer in its FAQ knowledge base.</p>
+    <div class="intro-pills"><span>✦ Semantic search</span><span>⚡ Instant matching</span><span>◈ Free to use</span></div>
+  </section>
+  <section class="chat-card chatbot-card" aria-label="IntelliFAQ chat">
+    <div class="chat-heading">
+      <div class="assistant-identity"><div class="assistant-icon">✦</div><div><strong>IntelliFAQ Assistant</strong><small>Your FAQ support companion</small></div></div>
+      <div class="heading-actions"><span class="online"><i></i> Online</span><button id="history-btn" class="tiny-btn" type="button">History</button><button id="clear-chat-btn" class="tiny-btn" type="button">Clear</button></div>
+    </div>
+    <div class="chat-tools"><label for="category-select">Explore topic</label><select id="category-select"><option value="">All categories</option></select><span id="history-status">Ask a question to begin</span></div>
+    <div id="messages" class="messages" aria-live="polite">
+      <div class="welcome-panel"><div class="welcome-spark">✦</div><h2>Hey there! How can I help?</h2><p>Ask in your own words. I'll search the FAQ knowledge base for the most relevant answer.</p></div>
+    </div>
+    <div class="suggestion-area"><div class="suggestion-heading">TRY ASKING</div><div class="suggestions">
+      <button type="button" data-question="How can I reset my password?">↻ Reset password</button>
+      <button type="button" data-question="How can I track my order?">⌁ Track an order</button>
+      <button type="button" data-question="How do I request a refund?">↩ Refund policy</button>
+    </div></div>
+    <div class="chat-input-area"><form id="chat-form" class="chat-composer"><input id="question" maxlength="500" placeholder="Type your question here..." autocomplete="off" required><button id="send" type="submit" aria-label="Send message">Send <span>➤</span></button></form><div class="composer-foot"><span>Press Enter to send · Max 500 characters</span><span>Answers are based on the FAQ knowledge base</span></div></div>
+  </section>
+  <footer class="chatbot-footer">
+  <span>✦ IntelliFAQ</span>
+  <span>Intelligent FAQ Chatbot · Powered by Semantic Search</span>
+</footer>
+</main>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body></html>
